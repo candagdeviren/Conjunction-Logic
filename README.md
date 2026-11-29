@@ -1,2 +1,0 @@
-# Conjunction-Logic
-geogame
