@@ -1199,7 +1199,7 @@
       </div>
     </div>
     <div class="title-controls-hint">
-      Drag Zones to Grid &middot; Orbit Drag Globe &middot; Space Run / Stop &middot; H Hide HUD
+      Drag Zones to Grid &middot; Orbit Drag Globe &middot; Space Run / Pause &middot; H Hide HUD
     </div>
   </section>
 
@@ -1216,6 +1216,7 @@
             <option value="1">Level 1</option>
             <option value="2">Level 2</option>
             <option value="3">Level 3</option>
+            <option value="4">Level 4</option>
           </select>
           <span id="hud-level-title" style="display:none">Level 1</span>
         </div>
@@ -1510,6 +1511,26 @@
           { id: 'sat-5', code: 'SAT-5', name: 'Cross-3',  color: '#fb7185', colorHex: 0xfb7185, altitudeKm: 540, inclinationDeg: 90,  raanDeg: -72,  initialPhaseDeg: 129, baseSpeed: 10.0 },
           { id: 'sat-6', code: 'SAT-6', name: 'Cross-4',  color: '#22d3ee', colorHex: 0x22d3ee, altitudeKm: 540, inclinationDeg: 90,  raanDeg: -36,  initialPhaseDeg: 165, baseSpeed: 10.0 },
           { id: 'sat-7', code: 'SAT-7', name: 'Cross-5',  color: '#e879f9', colorHex: 0xe879f9, altitudeKm: 540, inclinationDeg: 90,  raanDeg: 0,    initialPhaseDeg: 201, baseSpeed: 10.0 },
+        ],
+      },
+      4: {
+        level: 4,
+        title: 'Level 4',
+        subtitle: 'Grand Synodic Crossfire',
+        collisionPairIds: ['sat-1', 'sat-2'],
+        secondaryPairIds: ['sat-3', 'sat-4'],
+        collisionNodeLabel: 'Node X (0°N, 30°W)',
+        collisionNodeLatLon: { lat: 0, lon: -30 },
+        predictedCollisionSec: 12.0,
+        satellites: [
+          { id: 'sat-1', code: 'SAT-1', name: 'Aegis',    color: '#38bdf8', colorHex: 0x38bdf8, altitudeKm: 540, inclinationDeg: 46, raanDeg: -30,  initialPhaseDeg: 240, baseSpeed: 10.0 },
+          { id: 'sat-2', code: 'SAT-2', name: 'Helios',   color: '#f59e0b', colorHex: 0xf59e0b, altitudeKm: 540, inclinationDeg: 46, raanDeg: 150,  initialPhaseDeg: 60,  baseSpeed: 10.0 },
+          { id: 'sat-3', code: 'SAT-3', name: 'Chronos',  color: '#a78bfa', colorHex: 0xa78bfa, altitudeKm: 540, inclinationDeg: 18, raanDeg: 70,   initialPhaseDeg: 180, baseSpeed: 10.0 },
+          { id: 'sat-4', code: 'SAT-4', name: 'Synod',    color: '#34d399', colorHex: 0x34d399, altitudeKm: 540, inclinationDeg: 18, raanDeg: -110, initialPhaseDeg: 252, baseSpeed: 12.0 },
+          { id: 'sat-5', code: 'SAT-5', name: 'Valkyrie', color: '#fb7185', colorHex: 0xfb7185, altitudeKm: 540, inclinationDeg: 90, raanDeg: -145, initialPhaseDeg: 0,   baseSpeed: 10.0 },
+          { id: 'sat-6', code: 'SAT-6', name: 'Meridian', color: '#22d3ee', colorHex: 0x22d3ee, altitudeKm: 540, inclinationDeg: 90, raanDeg: -100, initialPhaseDeg: 40,  baseSpeed: 10.0 },
+          { id: 'sat-7', code: 'SAT-7', name: 'Apex',     color: '#e879f9', colorHex: 0xe879f9, altitudeKm: 540, inclinationDeg: 90, raanDeg: -50,  initialPhaseDeg: 80,  baseSpeed: 10.0 },
+          { id: 'sat-8', code: 'SAT-8', name: 'Zenith',   color: '#fbbf24', colorHex: 0xfbbf24, altitudeKm: 540, inclinationDeg: 90, raanDeg: 15,   initialPhaseDeg: 120, baseSpeed: 10.0 },
         ],
       },
     };
@@ -2404,7 +2425,7 @@
       }
     })();
 
-    const renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl, powerPreference: 'high-performance' });
+    const renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl, preserveDrawingBuffer: isSoftwareGl, powerPreference: 'high-performance' });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
@@ -2881,9 +2902,10 @@
       const subDiscGeo = new THREE.CircleGeometry(0.08, 16);
       for (const sat of state.satellites) {
         const isCollisionPair = cfg.collisionPairIds.includes(sat.id);
+        const isSecondaryPair = cfg.secondaryPairIds ? cfg.secondaryPairIds.includes(sat.id) : false;
         const isPursuit = cfg.pursuitPairIds ? cfg.pursuitPairIds.includes(sat.id) : false;
-        const isPolarCross = cfg.level === 3 && sat.inclinationDeg === 90;
-        const highlight = isCollisionPair || isPursuit;
+        const isPolarCross = (cfg.level === 3 || cfg.level === 4) && sat.inclinationDeg === 90;
+        const highlight = isCollisionPair || isSecondaryPair || isPursuit;
         const mesh = buildCompositeSatellite(sat);
         levelSatGroup.add(mesh);
 
@@ -2938,7 +2960,9 @@
         ? `${p1}/${p2} LCM @ ${cfg.collisionNodeLabel.split(' (')[0]} (${cfg.predictedCollisionSec.toFixed(1)}s)`
         : cfg.level === 3
           ? `Pursuit + 5 Cross @ ${cfg.collisionNodeLabel.split(' (')[0]}`
-          : `${p1}/${p2} @ ${cfg.collisionNodeLabel.split(' (')[0]} (${cfg.predictedCollisionSec.toFixed(1)}s)`;
+          : cfg.level === 4
+            ? `8 Sats · Dual Sync + 4 Cross`
+            : `${p1}/${p2} @ ${cfg.collisionNodeLabel.split(' (')[0]} (${cfg.predictedCollisionSec.toFixed(1)}s)`;
 
       resetSatellitesToPlanningStart();
       buildZonePalette();
@@ -3041,6 +3065,14 @@
             formula: `Place sequential/graduated zones on the grid to keep all 7 satellites > ${COLLISION_RADIUS_KM} km apart for 360s.`,
           };
         }
+        if (cfg.level === 4) {
+          return {
+            title: `${cfg.title} — Grand Synodic Crossfire`,
+            badge: `8 Sats · 540 km`,
+            body: `All 8 satellites share the 540 km shell: SAT-1/SAT-2 converge at Node X (12.0s), SAT-3/SAT-4 synchronize on a shallow LCM beat (54.0s), and 4 polar tracks (SAT-5..8) cross perpendicularly.`,
+            formula: `All 4 zones (A.D, M.B, G.T ±1.5%, R.B ±1%) are required — shortcuts collide with polar cross-traffic.`,
+          };
+        }
         return {
           title: `${cfg.title} Rules`,
           badge: `10T = ${(periodSec * TARGET_PERIODS).toFixed(0)}s`,
@@ -3073,6 +3105,14 @@
             badge: 'Sequential Zones',
             body: `Achilles (12.5 u/s) closes on Tortoise (10.0 u/s) every 144s while both cross 5 polar tracks (SAT-3..7). A single zone cannot clear all 10 periods — layer sequential zones along R3/R4.`,
             formula: `t_zone = L / (v · (1 + Δv%)) · Slower SAT-1 shifts more Δt per pass than faster SAT-2.`,
+          };
+        }
+        if (cfg.level === 4) {
+          return {
+            title: 'Coupled Synodic Hazards',
+            badge: 'All 4 Zones Required',
+            body: `Solve SAT-1/SAT-2 (12.0s) AND SAT-3/SAT-4 shallow LCM (54.0s at 0°N, 70°E) without pushing any satellite into the 4 co-altitude polar crossers (SAT-5..8).`,
+            formula: `G.T (60u, ±1.5%) + R.B (40u, ±1%) with matched polarity are both needed on SAT-3/SAT-4.`,
           };
         }
         return {
@@ -3336,21 +3376,24 @@
       const cfg = LEVEL_CONFIGS[state.level] || LEVEL_CONFIGS[1];
       for (const sat of state.satellites) {
         const isPair = cfg.collisionPairIds.includes(sat.id);
+        const isSecondary = cfg.secondaryPairIds ? cfg.secondaryPairIds.includes(sat.id) : false;
         const isPursuit = cfg.pursuitPairIds ? cfg.pursuitPairIds.includes(sat.id) : false;
         const row = document.createElement('div');
-        row.className = `sat-row${isPair || isPursuit ? ' risk-pair' : ''}`;
+        row.className = `sat-row${isPair || isSecondary || isPursuit ? ' risk-pair' : ''}`;
         const defaultStatus = isPair
           ? `t_col ${cfg.predictedCollisionSec.toFixed(1)}s`
-          : isPursuit
-            ? 'Pursuit'
-            : cfg.level === 3
-              ? 'Cross 90°'
-              : 'Nominal';
+          : isSecondary
+            ? 'LCM 54.0s'
+            : isPursuit
+              ? 'Pursuit'
+              : (cfg.level === 3 || cfg.level === 4) && sat.inclinationDeg === 90
+                ? 'Cross 90°'
+                : 'Nominal';
         row.innerHTML = `
           <span class="sat-id-cell"><span class="zone-swatch" style="width:7px;height:7px;background:${sat.color}"></span>${sat.code}</span>
           <span data-speed-el="${sat.id}">${sat.speed.toFixed(2)}</span>
           <span>${sat.periodSec.toFixed(1)}s</span>
-          <span data-status-el="${sat.id}" style="color:${isPair ? '#fda4af' : isPursuit ? '#fbbf24' : '#94a3b8'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${defaultStatus}</span>
+          <span data-status-el="${sat.id}" style="color:${isPair ? '#fda4af' : isSecondary ? '#fbbf24' : isPursuit ? '#fbbf24' : '#94a3b8'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${defaultStatus}</span>
         `;
         dom.satTable.appendChild(row);
       }
@@ -3676,7 +3719,7 @@
     }
 
     dom.btnNextLevel.addEventListener('click', () => {
-      const nextLvl = state.level < 3 ? state.level + 1 : 1;
+      const nextLvl = state.level < 4 ? state.level + 1 : 1;
       loadLevel(nextLvl, 'planning');
       state.cameraTransitioning = true;
       state.desiredCamPos.copy(DEFAULT_CAM_POS);
@@ -3740,6 +3783,7 @@
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.render(scene, camera);
     });
 
     /* =========================================================================
@@ -3816,6 +3860,7 @@
         if (stEl) {
           const pairIdx = cfg.collisionPairIds.indexOf(sat.id);
           const isPair = pairIdx !== -1;
+          const isSecondary = cfg.secondaryPairIds ? cfg.secondaryPairIds.includes(sat.id) : false;
           const isPursuit = cfg.pursuitPairIds ? cfg.pursuitPairIds.includes(sat.id) : false;
           const activeFailPair = state.preRunPrediction && !state.preRunPrediction.survived && state.preRunPrediction.collidedPairIds
             ? state.preRunPrediction.collidedPairIds.includes(sat.id)
@@ -3843,11 +3888,14 @@
           } else if (isPair) {
             stEl.textContent = `t_col ${cfg.predictedCollisionSec.toFixed(1)}s`;
             stEl.style.color = state.preRunPrediction && state.preRunPrediction.survived ? '#34d399' : '#fda4af';
+          } else if (isSecondary) {
+            stEl.textContent = state.preRunPrediction?.survived ? 'Sync OK' : 'LCM 54.0s';
+            stEl.style.color = state.preRunPrediction?.survived ? '#34d399' : '#fbbf24';
           } else if (isPursuit) {
             stEl.textContent = state.preRunPrediction?.survived ? 'Pursuit OK' : 'Pursuit';
             stEl.style.color = state.preRunPrediction?.survived ? '#34d399' : '#fbbf24';
           } else {
-            stEl.textContent = cfg.level === 3 ? 'Cross 90°' : 'Nominal';
+            stEl.textContent = (cfg.level === 3 || cfg.level === 4) && sat.inclinationDeg === 90 ? 'Cross 90°' : 'Nominal';
             stEl.style.color = '#94a3b8';
           }
         }
@@ -3991,8 +4039,10 @@
                 ? 'All five satellites completed 10 full orbital periods cleanly. Level 2 (Pendulum LCM) is now unlocked.'
                 : state.level === 2
                   ? 'All five satellites cleared 10 orbital periods without periodic synchronization. Level 3 (Zeno Pursuit) is now unlocked.'
-                  : 'All seven satellites — Tortoise, Achilles, and all five perpendicular cross-traffic orbits — completed 10 periods safely.';
-              dom.btnNextLevel.textContent = state.level === 1 ? 'Continue to Level 2' : state.level === 2 ? 'Continue to Level 3' : 'Play Level 1';
+                  : state.level === 3
+                    ? 'All seven satellites — Tortoise, Achilles, and all five perpendicular cross-traffic orbits — completed 10 periods safely. Level 4 (Grand Synodic Crossfire) is now unlocked.'
+                    : 'Master clearance! All eight co-altitude satellites navigated coupled conjunctions and polar crossfire across 10 full orbital periods.';
+              dom.btnNextLevel.textContent = state.level === 1 ? 'Continue to Level 2' : state.level === 2 ? 'Continue to Level 3' : state.level === 3 ? 'Continue to Level 4' : 'Play Level 1';
               dom.winStatZones.textContent = String(state.placedZones.length);
               dom.winStatSep.textContent = `${Math.round(state.runMinSepKm)} km`;
               setAppMode('victory');
