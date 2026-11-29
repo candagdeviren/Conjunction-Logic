@@ -217,9 +217,8 @@ npm run lint
 
 ## 8. AI Learning Reflection & Interaction Log
 
-- **AI Tool Used:** Google Gemini (AI Studio Build)
-- **Conversation / Interaction URL:** `[PASTE YOUR AI CHAT SHARE URL HERE]` *(Replace with your shareable AI conversation link before submitting to `https://gmt458.hacettepe.edu.tr/`.)*
-
+- **AI Tool Used:** Google Gemini (AI Studio Build) and claude - While making this game with AI, I learned how to keep code organized. I kept the game logic (speeds, timing and collision checks) separate from the 3D globe and the on-screen panels. I put fixed numbers like the grid size and collision distance at the top of the code. I also wrote zones and levels as simple data, so they're easy to change. I added small tests to check that the calculations stay correct. AI was also a useful partner for sharing ideas: it helped me turn orbital concepts from my courses into game mechanics, balance the levels, find bugs and clean up the project before putting it on GitHub.
+- **Conversation / Interaction URL:** 
 ### What Was Learned
 
 1. **Deterministic Sub-Stepping Across Frame Rates:** Fast-forwarding (`5x`, `15x`) with naive large `dt` steps causes satellites to tunnel across `20°` grid cells. Capping integration sub-steps at $\Delta t \le 0.05\text{ s}$ keeps trajectory math identical across `1x`, `5x`, `15x`, hardware GPUs, and software WebGL (`SwiftShader`).
