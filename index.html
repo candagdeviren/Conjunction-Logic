@@ -170,9 +170,10 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 40px 56px 28px;
-      background: linear-gradient(90deg, rgba(5, 8, 17, 0.92) 0%, rgba(5, 8, 17, 0.65) 38%, rgba(5, 8, 17, 0.1) 68%, rgba(5, 8, 17, 0) 100%);
+      padding: 28px 52px 22px;
+      background: linear-gradient(90deg, rgba(5, 8, 17, 0.94) 0%, rgba(5, 8, 17, 0.72) 42%, rgba(5, 8, 17, 0.14) 70%, rgba(5, 8, 17, 0) 100%);
       transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
     }
 
     body:not([data-state="title"]) #title-overlay {
@@ -184,7 +185,7 @@
     .title-hero {
       margin-top: auto;
       margin-bottom: auto;
-      max-width: 450px;
+      max-width: 500px;
       pointer-events: auto;
     }
 
@@ -192,11 +193,11 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .title-wordmark {
-      font-size: clamp(2.1rem, 3.6vw, 3rem);
+      font-size: clamp(2rem, 3.4vw, 2.85rem);
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.08;
@@ -205,36 +206,99 @@
     }
 
     .title-desc {
-      margin-top: 12px;
-      font-size: 15px;
-      line-height: 1.6;
+      margin-top: 8px;
+      font-size: 14.5px;
+      line-height: 1.55;
       color: #cbd5e1;
-      max-width: 42ch;
+      max-width: 48ch;
     }
 
     .title-specs {
-      margin-top: 18px;
+      margin-top: 12px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 12px;
+      gap: 6px 10px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
     }
 
-    .title-actions {
-      margin-top: 26px;
+    .how-to-play {
+      margin-top: 16px;
+      padding: 13px 15px;
+      background: rgba(9, 14, 26, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 8px;
+    }
+
+    .how-to-play-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    .how-to-play-list {
+      list-style: none;
       display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+
+    .how-to-play-list li {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .how-step-num {
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #7dd3fc;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .how-to-play-list strong {
+      color: #f8fafc;
+      font-weight: 600;
+    }
+
+    .title-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    a.btn-secondary,
+    a.icon-btn {
+      text-decoration: none;
     }
 
     .title-controls-hint {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       color: #94a3b8;
       letter-spacing: 0.02em;
+      padding-top: 10px;
     }
 
     /* Buttons */
@@ -1082,6 +1146,10 @@
       border-bottom: 1px solid var(--border-hairline);
     }
 
+    .modal-stats.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
     .stat-box {
       display: flex;
       flex-direction: column;
@@ -1183,19 +1251,46 @@
         <h1 class="title-wordmark">Orbital Watch</h1>
       </div>
       <p class="title-desc">
-        Solve orbital conjunctions through exact arithmetic. Calculate transit delays (t = L / v<sub>mod</sub>), drag perturbation zones onto Earth&rsquo;s 20&deg; grid, and guide all five satellites through 10 collision-free periods.
+        Solve orbital conjunctions through exact arithmetic. Calculate transit delays (t = L / v<sub>mod</sub>), snap perturbation zones onto Earth&rsquo;s 20&deg; grid, and guide every satellite through 10 collision-free periods.
       </p>
       <div class="title-specs">
-        <span>5 Satellites</span>
+        <span>4 Levels (5&ndash;8 Sats)</span>
         <span aria-hidden="true">&middot;</span>
-        <span>v = 10.0 u/s (T = 36.0s)</span>
+        <span>v = 10.0&ndash;12.5 u/s</span>
         <span aria-hidden="true">&middot;</span>
-        <span>10-Period Goal</span>
+        <span>10-Period Goal (360s)</span>
+      </div>
+      <div class="how-to-play" aria-label="How to Play">
+        <div class="how-to-play-title">How to Play</div>
+        <ol class="how-to-play-list">
+          <li>
+            <span class="how-step-num">1</span>
+            <span><strong>Inspect Risk:</strong> Check colliding satellites (<code>t_col</code>) and the red conjunction node marker on Earth.</span>
+          </li>
+          <li>
+            <span class="how-step-num">2</span>
+            <span><strong>Calculate Timing:</strong> Each zone shifts speed (&Delta;v%) strictly over arc length L (<code>t = L / v<sub>mod</sub></code>) and reverts on exit.</span>
+          </li>
+          <li>
+            <span class="how-step-num">3</span>
+            <span><strong>Place &amp; Edit Zones:</strong> Drag <code>A.D</code>, <code>M.B</code>, <code>G.T</code>, or <code>R.B</code> onto the 20&deg;&times;20&deg; grid. Drag placed zones to move, right-click or press <code>Del</code> to remove, and click <code>&plusmn;</code> to flip polarity.</span>
+          </li>
+          <li>
+            <span class="how-step-num">4</span>
+            <span><strong>Survive 10 Periods:</strong> Click <strong>RUN</strong> (<code>1x / 5x / 15x</code>) and keep all satellites <code>&gt; 230 km</code> apart for 360s to unlock Levels 1&ndash;4.</span>
+          </li>
+        </ol>
       </div>
       <div class="title-actions">
         <button id="btn-launch" class="btn-primary" type="button" data-start="true">
           Start Level 1
         </button>
+        <a id="link-github-title" class="btn-secondary" href="https://github.com/candagdeviren/Conjunction-Logic" target="_blank" rel="noopener noreferrer" aria-label="View Conjunction-Logic GitHub repository">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+          GitHub Repo
+        </a>
       </div>
     </div>
     <div class="title-controls-hint">
@@ -1249,6 +1344,12 @@
         <button id="btn-reset-cam" class="icon-btn" type="button" aria-label="Reset camera view" tabindex="-1">
           View [V]
         </button>
+        <a id="link-github-hud" class="icon-btn" href="https://github.com/candagdeviren/Conjunction-Logic" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub repository">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+          GitHub
+        </a>
       </div>
     </div>
 
@@ -1365,17 +1466,21 @@
       <p id="victory-desc" class="modal-body">
         All five satellites completed 10 full orbital periods with safe physical separation. Your perturbation calculation resolved the conjunction.
       </p>
-      <div class="modal-stats">
+      <div class="modal-stats cols-4">
         <div class="stat-box">
-          <span class="stat-box-label">Periods Safe</span>
-          <span class="stat-box-val">10.0 / 10</span>
+          <span class="stat-box-label">Score</span>
+          <span id="win-stat-score" class="stat-box-val">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-box-label">Best (L<span id="win-stat-best-lvl">1</span>)</span>
+          <span id="win-stat-best" class="stat-box-val">0</span>
         </div>
         <div class="stat-box">
           <span class="stat-box-label">Zones Used</span>
           <span id="win-stat-zones" class="stat-box-val">2</span>
         </div>
         <div class="stat-box">
-          <span class="stat-box-label">Min Separation</span>
+          <span class="stat-box-label">Min Sep</span>
           <span id="win-stat-sep" class="stat-box-val">256 km</span>
         </div>
       </div>
@@ -1586,6 +1691,33 @@
       const modifiedTimeSec = lengthUnits / modifiedSpeed;
       const deltaSec = modifiedTimeSec - baseTimeSec;
       return { modifiedSpeed, baseTimeSec, modifiedTimeSec, deltaSec };
+    }
+
+    function computeMissionScore(level, zonesUsed, minSeparationKm) {
+      const baseScore = Math.max(1, Math.floor(level)) * 1000;
+      const clearanceMarginKm = Math.max(0, Math.round(minSeparationKm - COLLISION_RADIUS_KM));
+      const marginBonus = clearanceMarginKm * 4;
+      const efficiencyBonus = Math.max(0, 4 - Math.max(0, Math.floor(zonesUsed))) * 250;
+      return baseScore + marginBonus + efficiencyBonus;
+    }
+
+    const HIGHSCORE_STORAGE_KEY = 'orbital_watch_scores_v1';
+    function loadHighScores() {
+      try {
+        const raw = window.localStorage.getItem(HIGHSCORE_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && typeof parsed.levels === 'object') return parsed;
+      } catch {}
+      return { levels: {}, totalBest: 0 };
+    }
+    function recordMissionHighScore(level, score) {
+      const data = loadHighScores();
+      const key = String(level);
+      const prev = Number(data.levels[key] || 0);
+      if (score > prev) data.levels[key] = score;
+      data.totalBest = Object.values(data.levels).reduce((acc, v) => acc + Number(v || 0), 0);
+      try { window.localStorage.setItem(HIGHSCORE_STORAGE_KEY, JSON.stringify(data)); } catch {}
+      return { bestForLevel: data.levels[key], totalBest: data.totalBest, isNewRecord: score > prev };
     }
 
     function createPlacedZone(template, row, col, id, effectPct = template.defaultEffectPct) {
@@ -2672,6 +2804,9 @@
       victoryModal: document.getElementById('victory-modal'),
       victoryTitle: document.getElementById('victory-title'),
       victoryDesc: document.getElementById('victory-desc'),
+      winStatScore: document.getElementById('win-stat-score'),
+      winStatBestLvl: document.getElementById('win-stat-best-lvl'),
+      winStatBest: document.getElementById('win-stat-best'),
       winStatZones: document.getElementById('win-stat-zones'),
       winStatSep: document.getElementById('win-stat-sep'),
       btnNextLevel: document.getElementById('btn-next-level'),
@@ -4043,6 +4178,11 @@
                     ? 'All seven satellites — Tortoise, Achilles, and all five perpendicular cross-traffic orbits — completed 10 periods safely. Level 4 (Grand Synodic Crossfire) is now unlocked.'
                     : 'Master clearance! All eight co-altitude satellites navigated coupled conjunctions and polar crossfire across 10 full orbital periods.';
               dom.btnNextLevel.textContent = state.level === 1 ? 'Continue to Level 2' : state.level === 2 ? 'Continue to Level 3' : state.level === 3 ? 'Continue to Level 4' : 'Play Level 1';
+              const missionScore = computeMissionScore(state.level, state.placedZones.length, state.runMinSepKm);
+              const scoreSummary = recordMissionHighScore(state.level, missionScore);
+              dom.winStatScore.textContent = String(missionScore);
+              dom.winStatBestLvl.textContent = String(state.level);
+              dom.winStatBest.textContent = scoreSummary.isNewRecord ? `${scoreSummary.bestForLevel} ★` : String(scoreSummary.bestForLevel);
               dom.winStatZones.textContent = String(state.placedZones.length);
               dom.winStatSep.textContent = `${Math.round(state.runMinSepKm)} km`;
               setAppMode('victory');
@@ -4135,6 +4275,7 @@
         periods: state.simSec / (ORBIT_ARC_UNITS / LEVEL_CONFIGS[state.level].satellites[0].baseSpeed),
         speedMultiplier: state.speedMultiplier,
         prediction: state.preRunPrediction,
+        highScores: loadHighScores(),
         placedZones: state.placedZones.map((z) => ({
           id: z.id, typeId: z.typeId, mapCode: z.mapCode, name: z.name, row: z.row, col: z.col, lengthUnits: z.lengthUnits, effectPct: z.effectPct,
         })),
